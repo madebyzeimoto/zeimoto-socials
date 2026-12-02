@@ -11,8 +11,10 @@ declare(strict_types=1);
 
 namespace Zeimoto\Socials\Tests;
 
+use Composer\InstalledVersions;
 use Kirby\Cms\File;
 use Kirby\Cms\Page;
+use Kirby\Data\Json;
 use Kirby\Data\Yaml;
 use Kirby\Toolkit\I18n;
 
@@ -85,13 +87,13 @@ final class ContractTest extends PluginTestCase
 
   public function testComputeConsumesPluginCollection(): void
   {
-    // The kit passes its installed plugins; a standalone checkout uses the
-    // development dependency Composer installed under its own site/plugins.
-    $computePlugin = (getenv("ZEIMOTO_TEST_PLUGINS") ?: dirname(__DIR__) . "/site/plugins") . "/zeimoto-compute";
-    if (!is_dir($computePlugin)) {
-      throw new \RuntimeException("Missing development dependency: " . $computePlugin);
+    // Composer records where it installed the development dependency, in the
+    // kit and in a standalone checkout alike.
+    $computePlugin = InstalledVersions::isInstalled("zeimoto/compute") ? InstalledVersions::getInstallPath("zeimoto/compute") : null;
+    if ($computePlugin === null || !is_dir($computePlugin)) {
+      throw new \RuntimeException("Missing development dependency: zeimoto/compute");
     }
-    symlink($computePlugin, $this->directory . "/plugins/zeimoto-compute");
+    symlink(realpath($computePlugin), $this->directory . "/plugins/zeimoto-compute");
     $app = $this->app(site: ["content" => ["socials" => Yaml::encode([
       ["platform" => "x", "username" => "@example"],
     ])]]);
@@ -102,20 +104,27 @@ final class ContractTest extends PluginTestCase
 
   public function testBlueprintTextUsesTranslationKeys(): void
   {
-    $this->app();
+    $app = $this->app();
+    $core = Json::read($app->root("i18n:translations") . "/en.json");
     $properties = ["label", "title", "name", "help", "placeholder", "empty", "text"];
     // Children of these keys are names chosen by the blueprint, not properties.
     $names = ["fields", "tabs", "columns", "sections", "fieldsets", "options"];
     $problems = [];
-    $check = function (string $file, string $key, mixed $value) use (&$check, &$problems): void {
+    $check = function (string $file, string $key, mixed $value, bool $toggle = false) use (&$check, &$problems, $core): void {
       // A toggle's text is a list of two values, each translated separately.
       if ($key === "text" && is_array($value) && array_is_list($value)) {
         foreach ($value as $item) {
-          $check($file, $key, $item);
+          $check($file, $key, $item, true);
         }
         return;
       }
       $text = is_array($value) && array_keys($value) === ["*"] ? $value["*"] : $value;
+      // Kirby's words for a state can read wrongly beside the plugin's, such as
+      // German "Gesperrt" for disabled, so the plugin owns both toggle words.
+      if ($toggle && is_string($text) && array_key_exists($text, $core)) {
+        $problems[] = $file . ": " . $key . " " . json_encode($value) . " is a Kirby core key";
+        return;
+      }
       if (!is_string($text) || I18n::translate($text, null, "en") === null) {
         $problems[] = $file . ": " . $key . " " . json_encode($value);
       }

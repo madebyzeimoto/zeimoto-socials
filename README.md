@@ -60,7 +60,7 @@ that suite. No npm manifest or frontend build is required.
 
 Run `composer install && composer test` in a standalone checkout. In the kit,
 `composer test:plugins` discovers this suite automatically. The suite uses
-disposable Kirby content and runtime directories. Panel text lives in `languages/blueprints/en.php`. The contract tests fail when blueprint text is a literal string or names a key that does not resolve. Run plugin lint from the kit:
+disposable Kirby content and runtime directories. Panel text lives in `languages/blueprints/en.php`. The contract tests fail when blueprint text is a literal string or names a key that does not resolve, or when a toggle's text uses a Kirby core key instead of a plugin key. Run plugin lint from the kit:
 
 ```sh
 node tools/check-style.mjs --plugin site/plugins/zeimoto-socials
