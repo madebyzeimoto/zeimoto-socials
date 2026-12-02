@@ -85,9 +85,11 @@ final class ContractTest extends PluginTestCase
 
   public function testComputeConsumesPluginCollection(): void
   {
-    $computePlugin = dirname(__DIR__, 2) . "/zeimoto-compute";
+    // The kit passes its installed plugins; a standalone checkout uses the
+    // development dependency Composer installed under its own site/plugins.
+    $computePlugin = (getenv("ZEIMOTO_TEST_PLUGINS") ?: dirname(__DIR__) . "/site/plugins") . "/zeimoto-compute";
     if (!is_dir($computePlugin)) {
-      self::markTestSkipped("Compute integration is exercised in the kit.");
+      throw new \RuntimeException("Missing development dependency: " . $computePlugin);
     }
     symlink($computePlugin, $this->directory . "/plugins/zeimoto-compute");
     $app = $this->app(site: ["content" => ["socials" => Yaml::encode([

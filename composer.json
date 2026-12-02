@@ -23,7 +23,8 @@
     "installer-name": "zeimoto-socials"
   },
   "require-dev": {
-    "phpunit/phpunit": "^13"
+    "phpunit/phpunit": "^13",
+    "zeimoto/compute": "^0.2"
   },
   "scripts": {
     "test": "phpunit"
