@@ -47,7 +47,8 @@ server and embedded inline; no public asset URL or Vite import is needed.
 
 ## Development environment
 
-Open `kirby.code-workspace` while this plugin is installed in the kit. Shared
+Develop this plugin in its own clone, linked into the kit with
+`npm run plugins:link`, and set `ZEIMOTO_KIT_DIR` to the kit root. Shared
 editor settings, Kirby IDE stubs, Prettier configuration, and the PHP formatter
 launcher follow the other first-party plugins. The launcher uses Herd's PHP 8.5
 and the host kit's PHP-CS-Fixer configuration and installation.
