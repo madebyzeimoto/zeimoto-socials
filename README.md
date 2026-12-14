@@ -13,7 +13,7 @@ into that directory. Composer installations require the package to be registered
 on Packagist or its GitHub VCS repository to be configured by the host.
 
 Mount `socials: tabs/socials/site` in the site blueprint's `tabs` map.
-The plugin registers `fields/socials/platform`, `fields/socials/username`, and
+The plugin registers `fields/socials/title`, `fields/socials/intro`, `fields/socials/platform`, `fields/socials/username`, and
 `fields/socials/icon`, plus the informational `fields/socials/icon-info`. The editor
 uses singular Social field labels and explains the default SVGs below the inputs. Saved `socials` entries retain `platform`, `username`, and
 `icon`; existing content needs no migration.
@@ -29,7 +29,10 @@ Uploaded icons are trusted author-managed SVGs, as in the existing kit.
 
 Render with `snippet("components/socials")`. It keeps the existing `mds-socials-*`
 classes and supplies its own `zeimoto-socials-follow-us` translation. MDS owns
-their presentation.
+their presentation. Optional site fields `socialsTitle` and `socialsIntro` use the
+hero-style writer controls and render inline formatted text above the links. Each
+appears only when filled in; the text wrapper is omitted when both are empty.
+The whole component remains hidden when no valid social profiles are configured.
 Compute's `sameAs()` and `twitterHandle()` consume the registered collection.
 Host collection, snippet, and blueprint files override plugin registrations;
 remove former host copies when migrating so there is only one implementation.
@@ -38,6 +41,7 @@ remove former host copies when migrating so there is only one implementation.
 
 - Provide a `files/icon` upload blueprint accepting SVG and its referenced fields.
   The kit supplies this blueprint for uploaded social icons.
+- Load `zeimoto-writer` for the title and intro controls.
 - Load the `zeimoto-icons` Panel registry for the Socials tab icon.
 - Mount the MDS socials component styles for the public snippet.
 

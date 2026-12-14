@@ -26,6 +26,8 @@ Kirby::plugin("zeimoto/socials", [
   ],
   "blueprints" => [
     "tabs/socials/site" => __DIR__ . "/blueprints/tabs/socials/site.yml",
+    "fields/socials/title" => __DIR__ . "/blueprints/fields/socials/title.yml",
+    "fields/socials/intro" => __DIR__ . "/blueprints/fields/socials/intro.yml",
     "fields/socials/platform" => __DIR__ . "/blueprints/fields/socials/platform.yml",
     "fields/socials/username" => __DIR__ . "/blueprints/fields/socials/username.yml",
     "fields/socials/icon" => __DIR__ . "/blueprints/fields/socials/icon.yml",

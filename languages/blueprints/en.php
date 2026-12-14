@@ -16,6 +16,8 @@ return [
     ],
     "fields" => [
       "socials" => "Socials",
+      "title" => "Socials Title",
+      "intro" => "Socials Intro",
       "platform" => "Social Platform",
       "username" => "Social Username",
       "icon" => "Social Icon",

@@ -9,6 +9,10 @@ columns:
   columnLeft:
     width: 4/6
     fields:
+      socialsTitle:
+        extends: fields/socials/title
+      socialsIntro:
+        extends: fields/socials/intro
       socials:
         type: structure
         label:

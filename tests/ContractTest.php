@@ -24,7 +24,7 @@ final class ContractTest extends PluginTestCase
   {
     $app = $this->app();
     self::assertCount(0, $app->collection("socials"));
-    self::assertSame("", trim(snippet("components/socials", ["kirby" => $app], true)));
+    self::assertSame("", trim(snippet("components/socials", ["kirby" => $app, "site" => $app->site()], true)));
   }
 
   public function testPlatformUrlsAndBundledIcons(): void
@@ -78,7 +78,7 @@ final class ContractTest extends PluginTestCase
     file_put_contents($app->site()->root() . "/custom.svg", $svg);
     $app->site()->files()->add(new File(["filename" => "custom.svg", "parent" => $app->site()]));
     self::assertSame($svg, $app->collection("socials")->first()->icon());
-    $markup = snippet("components/socials", ["kirby" => $app], true);
+    $markup = snippet("components/socials", ["kirby" => $app, "site" => $app->site()], true);
     self::assertStringContainsString('class="mds-socials-button"', $markup);
     self::assertStringContainsString('href="https://github.com/example"', $markup);
     self::assertStringContainsString('title="Follow us on GitHub"', $markup);

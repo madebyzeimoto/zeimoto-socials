@@ -1,0 +1,17 @@
+# ==========================================================
+# Fields :: Socials :: Title
+# ==========================================================
+
+type: zeimoto-writer
+label:
+  "*": zeimoto-socials.fields.title
+marks:
+  - bold
+  - italic
+  - strike
+  - "|"
+  - link
+  - "|"
+  - clear
+toolbar:
+  inline: false
